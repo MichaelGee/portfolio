@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+  Visual system
+  - Ground: near-black. One accent hue, blue: `accent` for fills (white text on it), `accent-soft` for
+    blue text and focus rings on the dark ground. Used for action, focus and emphasis only.
+  - Shape: images and frames are square-cornered; interactive pills are fully rounded. Nothing in between.
+  - Motion: strong ease-out for entrances, strong ease-in-out for on-screen movement, linear only for the marquee.
+*/
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-2: #131312;
+  --color-ink-3: #1c1c1a;
+  --color-paper: #f2f0ea;
+  --color-mute: #9a978f;
+  --color-line: rgb(242 240 234 / 0.12);
+  --color-accent: #3366ff;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #7aa3ff;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  /* Scale the whole rem-based layout up on large displays instead of floating a 1440px column. */
+  html {
+    font-size: 100%;
+  }
+  @media (width >= 112rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (width >= 136rem) {
+    html {
+      font-size: 125%;
+    }
+  }
+
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: #3b3a37 var(--color-ink);
+    scrollbar-width: thin;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible,
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Display type: Bricolage at a condensed width by default. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'wdth' 80,
+      'wght' 640;
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+  }
+
+  /* Letters in the hero name widen and thicken under the pointer. */
+  .kinetic-letter {
+    display: inline-block;
+    font-variation-settings:
+      'wdth' 75,
+      'wght' 700;
+    transition: font-variation-settings 520ms var(--ease-out-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kinetic-letter:hover {
+      font-variation-settings:
+        'wdth' 100,
+        'wght' 800;
+      transition-duration: 220ms;
+    }
+  }
+
+  /* Pill buttons */
+  .pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    transition:
+      transform 160ms var(--ease-out-expo),
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 380ms var(--ease-out-expo);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover::before {
+      transform: translateY(0);
+    }
+  }
+
+  .pill-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .pill-primary::before {
+    background: var(--color-paper);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill-primary:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  .pill-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-paper);
+  }
+  .pill-ghost::before {
+    background: var(--color-paper);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill-ghost:hover {
+      color: var(--color-ink);
+      border-color: var(--color-paper);
+    }
+  }
+
+  /* Text link with an underline that draws in from the left. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 320ms var(--ease-out-expo);
+    padding-bottom: 2px;
+  }
+  .link-draw:focus-visible,
+  .link-draw[aria-current='true'] {
+    background-size: 100% 1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover {
+      background-size: 100% 1px;
+    }
+  }
+
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
