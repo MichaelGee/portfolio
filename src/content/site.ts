@@ -56,7 +56,6 @@ export const profile = {
 export const links = {
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/michaelekwere' },
   github: { label: 'GitHub', href: 'https://github.com/MichaelGee' },
-  x: { label: 'X', href: 'https://x.com/ramesses___ll' },
 };
 
 export const nav = [
