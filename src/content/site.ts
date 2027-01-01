@@ -40,12 +40,12 @@ export const profile = {
   name: 'Michael Ekwere',
   first: 'Michael',
   last: 'Ekwere',
-  role: 'Senior frontend engineer',
+  role: 'Software engineer',
   location: 'Lagos, Nigeria',
   timezone: 'Africa/Lagos',
   email: 'michaelgatesjr@gmail.com',
   heroLine:
-    'Senior frontend engineer in Lagos. I build React and TypeScript products for healthcare, retail and fintech teams.',
+    'Software engineer in Lagos. I build web, mobile and AI-powered products for healthcare, retail and fintech teams.',
   now: 'Currently building at RetailStack and Iddera',
   portrait: {
     base: '/images/me',
@@ -68,10 +68,12 @@ export const nav = [
 export const intro: { text: string; highlight?: boolean }[] = [
   { text: 'I’ve spent' },
   { text: 'six years', highlight: true },
-  { text: 'turning complex workflows into interfaces people can use without a manual. Four of those years as the' },
-  { text: 'only frontend engineer', highlight: true },
-  { text: 'on a clinical platform. One night streaming Wizkid’s Made in Lagos concert to' },
+  { text: 'shipping software people rely on.' },
+  { text: 'Four years', highlight: true },
+  { text: 'running a clinical platform’s web app. One night streaming Wizkid’s Made in Lagos concert to' },
   { text: '280,000 people.', highlight: true },
+  { text: 'A crop-disease model small enough to run' },
+  { text: 'offline on a phone.', highlight: true },
   { text: 'And lately, retail tools where' },
   { text: 'AI does the first pass', highlight: true },
   { text: 'and a person makes the call.' },
@@ -87,11 +89,11 @@ export const work = {
       slug: 'retailstack',
       title: 'The back office a supermarket runs on',
       company: 'RetailStack',
-      role: 'Software engineer, only frontend engineer',
+      role: 'Software engineer, part-time',
       period: '2025 to now',
       summary: [
-        'I own the frontend across RetailStack’s products. The back office covers inventory, stock counts, purchase orders, staff and role-based access.',
-        'I also built the n8n and OpenAI pipeline that cleans incoming product data before an analyst signs it off, plus the PWA used to capture it.',
+        'I built the n8n and OpenAI pipeline that checks incoming product data before an analyst signs it off, the mobile-first PWA used to capture it, and the Data Hub where analysts clean and store it.',
+        'I also built the store back office, covering inventory, stock counts, purchase orders, staff and role-based access. I own the web apps across RetailStack’s products, working with the Laravel backend and mobile teams.',
       ],
       stack: ['React', 'TypeScript', 'n8n', 'OpenAI', 'PWA'],
       note: 'Private product. Screens shown with demo data.',
@@ -110,10 +112,10 @@ export const work = {
       slug: 'iddera',
       title: 'A clinic’s whole workflow, in one app',
       company: 'Iddera',
-      role: 'Senior frontend engineer, sole frontend owner',
+      role: 'Senior frontend engineer',
       period: '2022 to now',
       summary: [
-        'Clinicians use Iddera to manage patient records and message patients in real time. I have owned its frontend for more than four years.',
+        'Clinicians use Iddera to manage patient records and message patients in real time. I have owned its web app for more than four years, working with product, UX and backend teams.',
         'I rebuilt the legacy admin into one maintainable app covering memberships, consultations and clinical notes.',
       ],
       stack: ['React', 'TypeScript', 'Real-time messaging', 'Design system'],
@@ -182,7 +184,7 @@ export const moreWork = {
     },
     {
       title: 'Crop Doctor NG',
-      kind: 'Offline crop-disease detection for Android. 96% test accuracy in a 2.9 MB model',
+      kind: 'Offline Android app that spots crop disease from a leaf photo. Built from dataset to device: 96% test accuracy in a 2.9 MB model',
       stack: 'Flutter, TensorFlow',
     },
   ] satisfies IndexItem[],
@@ -191,14 +193,14 @@ export const moreWork = {
 export const about = {
   title: 'About',
   paragraphs: [
-    'I’m Michael, a senior frontend engineer based in Lagos. I usually join small, remote teams early and own the frontend end to end: the architecture, the component system and the details users notice.',
-    'I like hard domains, where the interface has to make clinical, financial or stock decisions feel obvious. Lately that means building AI into everyday work, from an OpenAI pipeline with human review to an offline app that spots crop disease from a photo of a leaf.',
+    'I’m Michael, a software engineer based in Lagos. I usually join small, remote teams early and take products from architecture to release. React and TypeScript are my strongest tools, and I work hands-on with AI automation, Flutter, payments and Node.js.',
+    'I like hard domains, where software has to make clinical, financial or stock decisions feel obvious. Lately that means building AI into everyday work, from an OpenAI pipeline with human review to an offline Android app that spots crop disease from a photo of a leaf, built from the dataset up.',
   ],
   skills: [
-    { group: 'Frontend', items: ['React', 'TypeScript', 'Redux', 'Tailwind CSS', 'Material UI', 'styled-components'] },
-    { group: 'AI and automation', items: ['OpenAI API', 'n8n', 'Human-in-the-loop review', 'TensorFlow', 'On-device models'] },
-    { group: 'Systems and quality', items: ['Design systems', 'Storybook', 'Cypress', 'Accessibility', 'Role-based access'] },
-    { group: 'Also', items: ['PWAs', 'Flutter', 'Paystack', 'GCP', 'Node.js'] },
+    { group: 'Web and mobile', items: ['TypeScript', 'React', 'Next.js', 'Redux', 'Tailwind CSS', 'PWAs', 'Flutter'] },
+    { group: 'AI and automation', items: ['OpenAI API', 'LLM workflows', 'n8n', 'Human-in-the-loop review', 'TensorFlow', 'On-device models'] },
+    { group: 'Backend and integrations', items: ['Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Go', 'Paystack', 'GCP'] },
+    { group: 'Engineering practice', items: ['System architecture', 'Design systems', 'Role-based access', 'Cypress', 'Storybook', 'Accessibility'] },
   ],
 };
 
@@ -209,13 +211,13 @@ export const experience = {
       company: 'RetailStack',
       role: 'Software engineer, part-time',
       period: 'Jun 2025 – now',
-      note: 'Back office, product-data PWA, Data Hub and an AI review pipeline.',
+      note: 'AI review pipeline, product-data PWA, Data Hub and the store back office.',
     },
     {
       company: 'Iddera',
       role: 'Senior frontend engineer',
       period: 'Mar 2022 – now',
-      note: 'Sole frontend owner of a clinical platform for patient records and real-time messaging.',
+      note: 'Sole owner of the web app for a clinical platform with patient records and real-time messaging.',
     },
     {
       company: 'Stur Africa',
@@ -255,5 +257,5 @@ export const experience = {
 
 export const contact = {
   title: 'Let’s build something.',
-  line: 'Hiring for a senior frontend role, or have a product that needs one? Email is the quickest way to reach me.',
+  line: 'Hiring a software engineer, or have a product that needs one? Email is the quickest way to reach me.',
 };
